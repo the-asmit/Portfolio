@@ -51,7 +51,7 @@ export function homeGraph(site: URL) {
     description: seo.description,
     isPartOf: { '@id': websiteId },
     mainEntity: { '@id': personId },
-    dateModified: seo.updated,
+    dateModified: `${seo.updated}T00:00:00+05:30`,
     inLanguage: 'en',
     primaryImageOfPage: { '@type': 'ImageObject', url: abs('/og.png'), width: 1600, height: 840 },
   }
