@@ -1,0 +1,252 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import BrandIcon from '../components/BrandIcon.astro'
+import { stackIcon } from '../lib/icons'
+import { profile, skills, projects, projectOrder, services, experience } from '../data/site'
+
+const ext = { target: '_blank', rel: 'noopener noreferrer' }
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry from asmitnayan.me')}`
+const menu = [
+  { title: 'Home', href: '#hero' },
+  { title: 'Skills', href: '#skills' },
+  { title: 'Projects', href: '#projects' },
+  { title: 'Services', href: '#services' },
+  { title: 'Experience', href: '#experience' },
+  { title: 'Contact', href: '#contact' },
+]
+const order = projectOrder.map((s) => projects.find((p) => p.slug === s)!)
+---
+<Base>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <p><span id="pl-num">0</span> %</p>
+    <svg preserveAspectRatio="none" viewBox="0 0 100 100"><path d="M0 0 L100 0 L100 100 Q50 128 0 100 Z" /></svg>
+  </div>
+
+  <canvas class="particles" id="particles" aria-hidden="true"></canvas>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <div class="cursor" id="cursor" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursor-dot" aria-hidden="true"></div>
+
+  <header class="hdr" id="hdr">
+    <div class="bar">
+      <a class="hdr-name" href="#hero">{profile.name}</a>
+      <div class="hdr-right">
+        <button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme"><Icon name="moon" class="moon" /><Icon name="sun" class="sun" /></button>
+        <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+          <span class="menu-word" aria-hidden="true"><span class="w-open">Menu</span><span class="w-close">Close</span></span>
+          <span class="burger" aria-hidden="true"></span>
+          <span class="sr-only">Toggle menu</span>
+        </button>
+      </div>
+    </div>
+    <div class="menu-shade" id="menu-shade"></div>
+    <nav class="menu" id="menu" aria-label="Main" inert>
+      <div class="menu-inner">
+        <ul class="menu-links">
+          {menu.map((m) => (
+            <li>
+              <a href={m.href} class="menu-link" aria-label={m.title}>
+                {[...m.title].map((ch, j) => <span class="ch" data-j={j} aria-hidden="true">{ch}</span>)}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <div class="menu-foot">
+          <a href={mailto}>{profile.email}</a>
+          <a href={profile.github} {...ext}>GitHub</a>
+          <a href={profile.linkedin} {...ext}>LinkedIn</a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="sec hero" id="hero" data-kb="hero">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p class="hello blur-in d0">Hi, I am</p>
+          <h1 class="hero-name blur-in d1">Asmit<br />Nayan</h1>
+          <p class="hello tagline blur-in d2">{profile.role}</p>
+          <a class="avail blur-in d3" href="#contact"><span>{profile.availability.replace(/\.$/, '')}</span><Icon name="arrow" /></a>
+          <div class="hero-cta">
+            <span class="box-reveal d3"><a class="btn btn-primary btn-wide" href="/Asmit_Nayan_Resume.pdf" {...ext}><Icon name="file" /> Resume</a></span>
+            <div class="hero-row">
+              <span class="box-reveal d4"><a class="btn btn-outline" href="#contact">Hire Me</a></span>
+              <span class="box-reveal d5"><a class="btn btn-outline btn-icon" href={profile.github} {...ext} aria-label="GitHub (opens in a new tab)"><Icon name="github" /></a></span>
+              <span class="box-reveal d6"><a class="btn btn-outline btn-icon" href={profile.linkedin} {...ext} aria-label="LinkedIn (opens in a new tab)"><Icon name="linkedin" /></a></span>
+              <span class="box-reveal d7"><a class="btn btn-outline btn-icon" href={mailto} aria-label={`Email ${profile.email}`}><Icon name="mail" /></a></span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-space" aria-hidden="true"></div>
+      </div>
+      <a class="scroll-down" href="#skills" aria-label="Scroll to skills"><span></span></a>
+    </section>
+
+    <section class="sec skills" id="skills" data-kb="skills">
+      <div class="sw">
+        <div class="sticky-head">
+          <h2 class="sec-title"><a href="#skills">Tech Stack</a></h2>
+          <p class="sec-desc"><span class="if-3d">(hint: press a key)</span><span class="if-flat">Tools I build with</span></p>
+          <div class="kb-label" id="kb-label" aria-hidden="true"><p class="kb-name" id="kb-name"></p><p class="kb-note" id="kb-note"></p></div>
+        </div>
+        <ul class="skill-grid" aria-label="Tools I build with">
+          {skills.map((s) => (
+            <li class="skill-card" data-c={s.color} title={s.note}>
+              <span class="glow" aria-hidden="true"></span>
+              <BrandIcon icon={s.icon} class="skill-ico" />
+              <span class="skill-name">{s.name}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+
+    <section class="sec projects" id="projects" data-kb="projects">
+      <div class="sw">
+        <div class="sticky-head">
+          <h2 class="sec-title"><a href="#projects">Projects</a></h2>
+          <p class="sec-desc">Ten things I built end to end. Each card plays a short film; open one for the full story.</p>
+        </div>
+        <div class="proj-grid">
+          {order.map((p) => (
+            <button class="proj-card" type="button" data-open={`dlg-${p.slug}`} aria-haspopup="dialog">
+              <span class="proj-media">
+                <img src={`/posters/${p.slug}.webp`} alt="" width="960" height="540" loading="lazy" decoding="async" />
+                <video data-src={`/videos/${p.slug}.mp4`} muted playsinline loop preload="none" aria-hidden="true"></video>
+              </span>
+              <span class="proj-shade">
+                <span class="proj-title">{p.name}</span>
+                <span class="proj-cat">{p.kind}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {order.map((p) => (
+        <dialog class="dlg" id={`dlg-${p.slug}`} aria-labelledby={`dlg-${p.slug}-t`}>
+          <div class="dlg-head">
+            <div class="dlg-title-row">
+              <h3 class="dlg-title" id={`dlg-${p.slug}-t`}>{p.name}</h3>
+              <span class="chip">{p.kind}</span>
+            </div>
+            <div class="dlg-actions">
+              <a class="src-link" href={p.repo} {...ext}>Source</a>
+              {p.live && <a class="btn btn-primary btn-pill btn-sm" href={p.live} {...ext}>Visit <Icon name="external" /></a>}
+              <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="dlg-body">
+            <div class="dock-row">
+              <span class="dock-label">Stack</span>
+              <div class="dock">
+                {p.stack.filter((t) => stackIcon[t]).map((t) => (
+                  <span class="dock-item" tabindex="0" aria-label={t}><BrandIcon icon={stackIcon[t]!} /><span class="dock-tip" aria-hidden="true">{t}</span></span>
+                ))}
+              </div>
+              <p class="stack-text">{p.stack.join(' · ')}</p>
+            </div>
+            <div class="divider"></div>
+            <div class="dlg-video">
+              <video data-src={`/videos/${p.slug}.mp4`} poster={`/posters/${p.slug}.webp`} controls playsinline preload="none" title={`${p.name} demo film`} aria-label={`${p.name}: ${p.kind}, a short demo film`}></video>
+            </div>
+            <p class="dlg-pitch">{p.pitch}</p>
+            <p class="dlg-summary">{p.summary}</p>
+            <ul class="dlg-points">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+            <p class="dlg-flow"><span>How it flows</span>{p.flow}</p>
+          </div>
+        </dialog>
+      ))}
+    </section>
+
+    <section class="sec services" id="services" data-kb="services">
+      <div class="sw">
+        <div class="sticky-head">
+          <h2 class="sec-title"><a href="#services">Services</a></h2>
+          <p class="sec-desc">{profile.availability} Here is what I can build for you.</p>
+        </div>
+        <div class="svc-grid">
+          {services.map((s, i) => (
+            <article class="card svc-card fade-up">
+              <span class="svc-num">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="svc-name">{s.name}</h3>
+              <p class="svc-line">{s.line}</p>
+              <ul class="svc-items">{s.items.map((it) => <li>{it}</li>)}</ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec experience" id="experience" data-kb="experience">
+      <div class="sw narrow">
+        <div class="sec-head">
+          <h2 class="sec-title"><a href="#experience">Experience</a></h2>
+          <p class="sec-desc">Where I build and teach.</p>
+        </div>
+        <div class="timeline">
+          {experience.map((e) => (
+            <article class="card exp-card fade-up">
+              <div class="exp-top">
+                <div>
+                  <h3 class="exp-role">{e.role}</h3>
+                  <p class="exp-org">{e.org} · {e.where}</p>
+                </div>
+                <p class={`period${e.current ? ' now' : ''}`}><span class={`dot${e.current ? ' live' : ''}`} aria-hidden="true"></span>{e.when}</p>
+              </div>
+              <ul class="exp-points">{e.points.map((p) => <li>{p}</li>)}</ul>
+              <div class="badges">
+                {e.skills.map((k) => <span class="badge">{stackIcon[k] && <BrandIcon icon={stackIcon[k]!} />}{k}</span>)}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="sec contact" id="contact" data-kb="contact">
+      <div class="sw">
+        <div class="sec-head contact-head">
+          <h2 class="sec-title"><a href="#contact">LET’S WORK<br />TOGETHER</a></h2>
+        </div>
+        <div class="contact-grid">
+          <div class="card glass contact-card">
+            <h3 class="contact-title">Get in touch</h3>
+            <p class="contact-desc">Tell me what you are building. I read every message and usually reply within a day.</p>
+            <a class="contact-mail" href={mailto}>{profile.email}</a>
+            <div class="contact-actions">
+              <a class="btn btn-primary" href={mailto}><Icon name="mail" /> Email me</a>
+              <button class="btn btn-outline" type="button" id="copy-mail" data-mail={profile.email}><Icon name="copy" /> <span>Copy email</span></button>
+            </div>
+            <div class="contact-links">
+              <a href={profile.linkedin} {...ext}><Icon name="linkedin" /> LinkedIn</a>
+              <a href={profile.github} {...ext}><Icon name="github" /> GitHub</a>
+            </div>
+            <p class="contact-where">Based in {profile.location}. Working with clients anywhere.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ftr">
+    <p>© 2026 {profile.name}. All rights reserved.</p>
+    <div class="ftr-social">
+      <a href={profile.github} {...ext} aria-label="GitHub (opens in a new tab)"><Icon name="github" /></a>
+      <a href={profile.linkedin} {...ext} aria-label="LinkedIn (opens in a new tab)"><Icon name="linkedin" /></a>
+      <a href={mailto} aria-label={`Email ${profile.email}`}><Icon name="mail" /></a>
+    </div>
+    <nav class="ftr-nav" aria-label="Footer">
+      <a href="#projects">Projects</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </footer>
+
+  <script>
+    import '../scripts/main'
+  </script>
+</Base>

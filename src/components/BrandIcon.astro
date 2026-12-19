@@ -1,0 +1,9 @@
+---
+// References a symbol in <IconSprite />, so each logo's path is sent once per page.
+import { icons } from '../lib/icons'
+interface Props { icon: string; class?: string; label?: string }
+const { icon, class: cls, label } = Astro.props
+---
+{icons[icon] && (
+  <svg class={cls} viewBox="0 0 24 24" role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} focusable="false"><use href={`/icons.svg#${icon}`} /></svg>
+)}
