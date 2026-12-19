@@ -20,7 +20,7 @@ export function homeGraph(site: URL) {
     familyName: 'Nayan',
     alternateName: 'the-asmit',
     jobTitle: profile.role,
-    description: `${profile.role} building agentic AI systems, LLMOps and MLOps pipelines and Go and Python backends.`,
+    description: `${profile.role} building agentic AI systems, LLMOps and MLOps pipelines and fast, secure backends.`,
     url: home,
     email: `mailto:${profile.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },

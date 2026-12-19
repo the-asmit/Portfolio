@@ -17,7 +17,7 @@ export const profile = {
 export const seo = {
   title: 'Asmit Nayan · AI Engineer and Full Stack Developer',
   description:
-    'Asmit Nayan, AI Engineer and Full Stack Developer in Delhi, India. Agentic AI systems, LLMOps and MLOps, and Go and Python backends. Open to roles and freelance work.',
+    'Asmit Nayan, AI Engineer and Full Stack Developer in Delhi, India. Agentic AI systems, LLMOps and MLOps, and fast, secure backends. Open to roles and freelance work.',
   ogImageAlt: 'Asmit Nayan, AI Engineer and Full Stack Developer, beside a 3-D keyboard of developer tool logos',
   updated: '2026-12-19',
   knowsAbout: [
