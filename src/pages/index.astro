@@ -1,0 +1,220 @@
+---
+import Base from '../layouts/Base.astro'
+import Icon from '../components/Icon.astro'
+import { profile, highlights, skills, projects, services, experience, education, achievements } from '../data/site'
+
+const groups = [...new Set(skills.map((s) => s.group))].map((g) => ({ name: g, items: skills.filter((s) => s.group === g) }))
+const featured = projects.filter((p) => p.featured)
+const more = projects.filter((p) => !p.featured)
+const ext = { target: '_blank', rel: 'noopener noreferrer' }
+const mailto = `mailto:${profile.email}?subject=${encodeURIComponent('Project enquiry from asmitnayan.me')}`
+---
+<Base>
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#main" aria-label="Asmit Nayan, back to top"><span class="brand-mark">AN</span><span>asmit nayan</span></a>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="top-actions">
+        <button class="icon-link theme-btn" id="theme" type="button" aria-label="Switch colour theme"><Icon name="moon" class="moon" /><Icon name="sun" class="sun" /></button>
+        <a class="icon-link gh" href={profile.github} {...ext} aria-label="GitHub profile (opens in a new tab)"><Icon name="github" /></a>
+        <button class="icon-link menu-btn" id="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><Icon name="menu" /></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="stars" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-copy">
+          <p class="hello">Hi, I’m</p>
+          <h1 id="hero-title">Asmit <span class="accent">Nayan</span></h1>
+          <p class="role">{profile.role}</p>
+          <p class="intro">{profile.intro}</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#work">See my work <Icon name="arrow" /></a>
+            <a class="btn" href="#contact">Hire me</a>
+          </div>
+          <div class="socials">
+            <a class="icon-link" href={profile.github} {...ext} aria-label="GitHub (opens in a new tab)"><Icon name="github" /></a>
+            <a class="icon-link" href={profile.linkedin} {...ext} aria-label="LinkedIn (opens in a new tab)"><Icon name="linkedin" /></a>
+            <a class="icon-link" href={mailto} aria-label={`Email ${profile.email}`}><Icon name="mail" /></a>
+          </div>
+          <p class="avail"><i aria-hidden="true"></i>{profile.availability}</p>
+        </div>
+        <div class="kb" id="kb" aria-label="Interactive keyboard of the tools I build with. The same list is in the Skills section.">
+          <div class="kb-fallback" aria-hidden="true">
+            {skills.map((s) => <div class={`cap ${s.group === 'AI' ? 'ai' : ''}`}>{s.name}</div>)}
+          </div>
+          <p class="kb-hint" aria-hidden="true">hover the keys</p>
+          <div class="kb-tip" id="kb-tip" aria-live="polite"><b></b><span></span></div>
+        </div>
+      </div>
+      <div class="wrap hl-wrap">
+        <dl class="highlights">
+          {highlights.map((h) => <div><dt class="sr-only">{h.label}</dt><dd><b>{h.value}</b><span>{h.label}</span></dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="section" id="skills" aria-labelledby="skills-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Skills</p>
+          <h2 id="skills-title">Tools I build with</h2>
+        </div>
+        <div class="skills">
+          {groups.map((g) => (
+            <div class="skill-group" data-reveal>
+              <h3>{g.name}</h3>
+              <ul class="chips">{g.items.map((s) => <li title={s.note}>{s.name}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" aria-labelledby="work-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Selected work</p>
+          <h2 id="work-title">Things I’ve built, end to end</h2>
+          <p>Every project here is a real repository on my GitHub. Each video shows what it does in under 20 seconds.</p>
+        </div>
+        <div class="projects">
+          {featured.map((p) => (
+            <article class="feature" data-reveal aria-labelledby={`p-${p.slug}`}>
+              <div class="media" data-video>
+                <video muted loop playsinline preload="none" poster={`/posters/${p.slug}.webp`} data-src={`/videos/${p.slug}.mp4`} aria-label={`${p.name} demo video`} width="1280" height="720"></video>
+                <button class="sound" type="button"><Icon name="sound" />Play with sound</button>
+              </div>
+              <div class="pbody">
+                <p class="kind">{p.kind}</p>
+                <h3 id={`p-${p.slug}`}>{p.name}</h3>
+                <p class="pitch">{p.pitch}</p>
+                <p class="summary" set:html={p.summary.replace(/`([^`]+)`/g, '<code>$1</code>')} />
+                <ul class="points">{p.points.map((x) => <li>{x}</li>)}</ul>
+                <p class="flow"><span class="sr-only">How it fits together: </span>{p.flow}</p>
+                <ul class="stack" aria-label="Tech stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+                <div class="plinks">
+                  <a class="btn" href={p.repo} {...ext}><Icon name="code" />Source</a>
+                  {p.live && <a class="btn" href={p.live} {...ext}><Icon name="external" />Live site</a>}
+                </div>
+              </div>
+            </article>
+          ))}
+          <div class="grid-2">
+            {more.map((p) => (
+              <article class="card" data-reveal aria-labelledby={`p-${p.slug}`}>
+                <div class="media" data-video>
+                  <video muted loop playsinline preload="none" poster={`/posters/${p.slug}.webp`} data-src={`/videos/${p.slug}.mp4`} aria-label={`${p.name} demo video`} width="1280" height="720"></video>
+                  <button class="sound" type="button"><Icon name="sound" />Play with sound</button>
+                </div>
+                <div class="pbody">
+                  <p class="kind">{p.kind}</p>
+                  <h3 id={`p-${p.slug}`}>{p.name}</h3>
+                  <p class="pitch">{p.pitch}</p>
+                  <p class="summary">{p.summary}</p>
+                  <ul class="points">{p.points.map((x) => <li>{x}</li>)}</ul>
+                  <ul class="stack" aria-label="Tech stack">{p.stack.map((s) => <li>{s}</li>)}</ul>
+                  <div class="plinks"><a class="btn" href={p.repo} {...ext}><Icon name="code" />Source</a></div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Services</p>
+          <h2 id="services-title">What I can build for you</h2>
+          <p>Freelance work, from a single API to a full AI product. I scope it with you, build it, and hand over code you own.</p>
+        </div>
+        <div class="services">
+          {services.map((s, i) => (
+            <div class="service" data-reveal>
+              <span class="num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.name}</h3>
+              <p>{s.line}</p>
+              <ul>{s.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="service-cta" data-reveal>
+          <p>Have something in mind? Tell me what you’re building and when you need it.</p>
+          <a class="btn btn-primary" href={mailto}><Icon name="mail" />Email me</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience" aria-labelledby="exp-title">
+      <div class="wrap">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Experience</p>
+          <h2 id="exp-title">Where I’ve worked</h2>
+        </div>
+        <div class="timeline">
+          {experience.map((j) => (
+            <div class="job" data-reveal>
+              <p class="when">{j.when}<br />{j.where}</p>
+              <div>
+                <h3>{j.role}</h3>
+                <p class="org">{j.org}</p>
+                <ul>{j.points.map((x) => <li>{x}</li>)}</ul>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="edu">
+          <div data-reveal>
+            <p class="eyebrow">Education</p>
+            <h3 class="mt">{education.degree}</h3>
+            <p>{education.school}</p>
+            <p>{education.when} · {education.grade}</p>
+          </div>
+          <div data-reveal>
+            <p class="eyebrow">Achievements</p>
+            <ul class="mt">
+              <li><a href={profile.codeforces} {...ext}>Codeforces</a> Specialist, 1500+ rating</li>
+              <li><a href={profile.leetcode} {...ext}>LeetCode</a>: 200+ problems solved</li>
+              {achievements.slice(2).map((a) => <li>{a}</li>)}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact" aria-labelledby="contact-title">
+      <div class="wrap" data-reveal>
+        <p class="eyebrow">Contact</p>
+        <h2 id="contact-title" class="mt">Let’s work <span>together.</span></h2>
+        <p>Internship, freelance project or just a question about something here. I usually reply within a day.</p>
+        <div class="row">
+          <a class="btn btn-primary" href={mailto}><Icon name="mail" />{profile.email}</a>
+          <button class="btn" type="button" id="copy" data-email={profile.email}><Icon name="copy" />Copy email</button>
+          <a class="btn" href={profile.linkedin} {...ext}><Icon name="linkedin" />LinkedIn</a>
+          <a class="btn" href={profile.github} {...ext}><Icon name="github" />GitHub</a>
+        </div>
+        <p class="copy-ok" id="copy-ok" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>© {new Date().getFullYear()} Asmit Nayan · {profile.location}</p>
+      <p>Design inspired by <a href="https://github.com/Naresh-Khatri/3d-portfolio" {...ext}>Naresh Khatri’s 3d-portfolio</a> · <a href="https://github.com/the-asmit/Portfolio" {...ext}>Source</a></p>
+    </div>
+  </footer>
+  <script>
+    import '../scripts/main.ts'
+  </script>
+</Base>
