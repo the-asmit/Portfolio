@@ -114,7 +114,7 @@ const order = projectOrder.map((s) => projects.find((p) => p.slug === s)!)
           {order.map((p) => (
             <button class="proj-card" type="button" data-open={`dlg-${p.slug}`} aria-haspopup="dialog">
               <span class="proj-media">
-                <img src={`/posters/${p.slug}.webp`} alt="" width="960" height="540" loading="lazy" decoding="async" />
+                <img src={`/posters/${p.slug}.webp`} alt={`${p.name} project preview`} aria-hidden="true" width="960" height="540" loading="lazy" decoding="async" />
                 <video data-src={`/videos/${p.slug}.mp4`} muted playsinline loop preload="none" aria-hidden="true"></video>
               </span>
               <span class="proj-shade">
