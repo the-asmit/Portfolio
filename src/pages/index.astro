@@ -112,6 +112,7 @@ const order = projectOrder.map((s) => projects.find((p) => p.slug === s)!)
         </div>
         <div class="proj-grid">
           {order.map((p) => (
+            <div class="proj-item">
             <button class="proj-card" type="button" data-open={`dlg-${p.slug}`} aria-haspopup="dialog">
               <span class="proj-media">
                 <img src={`/posters/${p.slug}.webp`} alt={`${p.name} project preview`} aria-hidden="true" width="960" height="540" loading="lazy" decoding="async" />
@@ -122,6 +123,11 @@ const order = projectOrder.map((s) => projects.find((p) => p.slug === s)!)
                 <span class="proj-cat">{p.kind}</span>
               </span>
             </button>
+            <div class="proj-links">
+              {p.live && <a class="proj-link" href={p.live} {...ext} aria-label={`Open ${p.name} live (opens in a new tab)`} title="Live site"><Icon name="external" /></a>}
+              <a class="proj-link" href={p.repo} {...ext} aria-label={`${p.name} source code on GitHub (opens in a new tab)`} title="Source on GitHub"><Icon name="github" /></a>
+            </div>
+            </div>
           ))}
         </div>
       </div>
@@ -134,7 +140,7 @@ const order = projectOrder.map((s) => projects.find((p) => p.slug === s)!)
               <span class="chip">{p.kind}</span>
             </div>
             <div class="dlg-actions">
-              <a class="src-link" href={p.repo} {...ext}>Source</a>
+              <a class="btn btn-outline btn-pill btn-sm" href={p.repo} {...ext}><Icon name="github" /> GitHub</a>
               {p.live && <a class="btn btn-primary btn-pill btn-sm" href={p.live} {...ext}>Visit <Icon name="external" /></a>}
               <button class="dlg-close" type="button" data-close aria-label="Close">×</button>
             </div>
