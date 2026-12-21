@@ -53,7 +53,7 @@ export function homeGraph(site: URL) {
     mainEntity: { '@id': personId },
     dateModified: `${seo.updated}T00:00:00+05:30`,
     inLanguage: 'en',
-    primaryImageOfPage: { '@type': 'ImageObject', url: abs('/og.png'), width: 1600, height: 840 },
+    primaryImageOfPage: { '@type': 'ImageObject', url: abs('/og.png'), width: 1200, height: 630 },
   }
 
   const work = {
