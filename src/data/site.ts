@@ -113,6 +113,7 @@ export const projects: Project[] = [
     flow: 'nook CLI → control plane (Go, Postgres, Redis) → gRPC → worker agents → gateway with SSO',
     stack: ['Go', 'Gin', 'gRPC', 'PostgreSQL', 'Redis', 'BuildKit', 'OIDC', 'Prometheus', 'React'],
     repo: 'https://github.com/the-asmit/Nook',
+    live: 'https://nook.codes',
     featured: true,
   },
   {

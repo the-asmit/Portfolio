@@ -44,7 +44,7 @@ Sentry reports a crash; a 10-node LangGraph pipeline finds the root cause in the
 <td width="50%" valign="top">
 <a href="https://github.com/the-asmit/Nook"><img src="public/posters/nook.webp" alt="Nook" /></a>
 
-### [Nook](https://github.com/the-asmit/Nook)
+### [Nook](https://github.com/the-asmit/Nook) · [live ↗](https://nook.codes)
 **One command from a Dockerfile to a private URL.**<br />
 A self-hosted private cloud in Go: rootless builds, worker nodes over authenticated gRPC, SSO in front of every app.
 
@@ -84,7 +84,7 @@ A worker agent scores resumes against a job; a critic agent sends scores back un
 <td width="50%" valign="top">
 <a href="https://github.com/the-asmit/VibePro"><img src="public/posters/vibepro.webp" alt="VibePro" /></a>
 
-### [VibePro](https://github.com/the-asmit/VibePro)
+### [VibePro](https://github.com/the-asmit/VibePro) · [live ↗](https://vibepro-audit.vercel.app/)
 **Findings your coding agent has to defend.**<br />
 A signed security-review engine for Claude Code, Codex, Cursor and Gemini CLI that traces each attack path to its sink.
 
