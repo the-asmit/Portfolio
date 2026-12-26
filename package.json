@@ -20,11 +20,11 @@
     "@fontsource-variable/unbounded": "5.3.1",
     "astro": "7.5.2",
     "simple-icons": "16.41.0",
-    "three": "0.187.0"
+    "three": "0.188.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",
-    "@types/three": "0.187.0",
+    "@types/three": "0.188.0",
     "typescript": "6.0.3"
   },
   "overrides": {
